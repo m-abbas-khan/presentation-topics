@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class Presentation Topic Tracker</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --error-bg: #fee2e2;
+      --error-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      gap: 24px;
+    }
+
+    header {
+      background: var(--card);
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .rules-badge {
+      display: inline-block;
+      margin-top: 10px;
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+    }
+
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    button:hover {
+      background: var(--primary-hover);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .alert {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    .alert.success {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .alert.error {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .count-pill {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .status-taken {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Class Presentation Topic Tracker</h1>
+      <p>Check the live list below before submitting. Once registered, your topic is locked for the class.</p>
+      <span class="rules-badge">Rules: Solo or Max 3 Members • No Duplicate Topics</span>
+    </header>
+
+    <!-- Registration Form -->
+    <section class="card">
+      <h2>Register Your Presentation Topic</h2>
+      <form id="topicForm" class="form-grid">
+        <div>
+          <label for="groupType">Participation Mode</label>
+          <select id="groupType" required>
+            <option value="Solo">Solo (1 Member)</option>
+            <option value="Group (2 Members)">Group (2 Members)</option>
+            <option value="Group (3 Members)" selected>Group (3 Members)</option>
+          </select>
+        </div>
+
+        <div class="row-3">
+          <div>
+            <label for="member1">Member 1 (Leader Name & Roll No) *</label>
+            <input type="text" id="member1" placeholder="e.g., Ali Khan (23-SE-01)" required />
+          </div>
+          <div id="m2Wrap">
+            <label for="member2">Member 2 (Name & Roll No)</label>
+            <input type="text" id="member2" placeholder="e.g., Sara Ahmed (23-SE-14)" />
+          </div>
+          <div id="m3Wrap">
+            <label for="member3">Member 3 (Name & Roll No)</label>
+            <input type="text" id="member3" placeholder="e.g., Usman Tariq (23-SE-22)" />
+          </div>
+        </div>
+
+        <div>
+          <label for="topicInput">Presentation Topic *</label>
+          <input type="text" id="topicInput" placeholder="Enter your exact presentation title..." required />
+        </div>
+
+        <div id="formAlert" class="alert"></div>
+
+        <button type="submit" id="submitBtn">Claim Topic</button>
+      </form>
+    </section>
+
+    <!-- Live Taken Topics List -->
+    <section class="card">
+      <div class="toolbar">
+        <h2>Already Selected Topics</h2>
+        <span class="count-pill" id="topicCount">Loading...</span>
+      </div>
+
+      <div class="toolbar">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-box"
+          placeholder="Search keyword or student name to check if a topic is already taken..."
+        />
+        <button type="button" id="refreshBtn" style="background:#475569;">Refresh List</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Selected Topic</th>
+              <th>Mode</th>
+              <th>Group Members</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="topicsBody">
+            <tr><td colspan="5" class="empty-state">Fetching live topics...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW:
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyARJAJy1hxpKDiM-56fMWkx3rLib_MwqccxRo6mUNZzfYBncxtcBS5j0TThI5h3PPcLA/exec";
+
+    let allTopics = [];
+
+    const groupTypeEl = document.getElementById("groupType");
+    const m2Wrap = document.getElementById("m2Wrap");
+    const m3Wrap = document.getElementById("m3Wrap");
+    const m2Input = document.getElementById("member2");
+    const m3Input = document.getElementById("member3");
+    const form = document.getElementById("topicForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const alertBox = document.getElementById("formAlert");
+    const topicsBody = document.getElementById("topicsBody");
+    const searchInput = document.getElementById("searchInput");
+    const topicCount = document.getElementById("topicCount");
+    const refreshBtn = document.getElementById("refreshBtn");
+
+    // Toggle member fields based on solo/group selection
+    function updateMemberFields() {
+      const mode = groupTypeEl.value;
+      if (mode === "Solo") {
+        m2Wrap.style.display = "none";
+        m3Wrap.style.display = "none";
+        m2Input.required = false;
+        m3Input.required = false;
+        m2Input.value = "";
+        m3Input.value = "";
+      } else if (mode === "Group (2 Members)") {
+        m2Wrap.style.display = "block";
+        m3Wrap.style.display = "none";
+        m2Input.required = true;
+        m3Input.required = false;
+        m3Input.value = "";
+      } else {
+        m2Wrap.style.display = "block";
+        m3Wrap.style.display = "block";
+        m2Input.required = true;
+        m3Input.required = true;
+      }
+    }
+
+    groupTypeEl.addEventListener("change", updateMemberFields);
+    updateMemberFields();
+
+    function normalize(str) {
+      return str.toLowerCase().replace(/[^a-z0-9]/g, "");
+    }
+
+    function showAlert(msg, type) {
+      alertBox.textContent = msg;
+      alertBox.className = `alert ${type}`;
+    }
+
+    function renderTable(list) {
+      topicCount.textContent = `${allTopics.length} Topic${allTopics.length === 1 ? "" : "s"} Taken`;
+
+      if (!list.length) {
+        topicsBody.innerHTML = `<tr><td colspan="5" class="empty-state">No matching topics found.</td></tr>`;
+        return;
+      }
+
+      topicsBody.innerHTML = list
+        .map(
+          (item, index) => `
+          <tr>
+            <td>${index + 1}</td>
+            <td><strong>${escapeHTML(item.topic)}</strong></td>
+            <td><span class="tag">${escapeHTML(item.groupType)}</span></td>
+            <td>${escapeHTML(item.members)}</td>
+            <td><span class="tag status-taken">${escapeHTML(item.status)}</span></td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """);
+    }
+
+    async function fetchTopics() {
+      try {
+        refreshBtn.disabled = true;
+        refreshBtn.textContent = "Refreshing...";
+        const res = await fetch(SCRIPT_URL);
+        const data = await res.json();
+        if (data.status === "success") {
+          allTopics = data.topics;
+          filterTopics();
+        }
+      } catch (err) {
+        topicsBody.innerHTML = `<tr><td colspan="5" class="empty-state">Could not load topics. Check your Script URL.</td></tr>`;
+      } finally {
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = "Refresh List";
+      }
+    }
+
+    function filterTopics() {
+      const q = searchInput.value.toLowerCase().trim();
+      if (!q) {
+        renderTable(allTopics);
+        return;
+      }
+      const filtered = allTopics.filter(
+        (t) =>
+          t.topic.toLowerCase().includes(q) ||
+          t.members.toLowerCase().includes(q)
+      );
+      renderTable(filtered);
+    }
+
+    searchInput.addEventListener("input", filterTopics);
+    refreshBtn.addEventListener("click", fetchTopics);
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      alertBox.style.display = "none";
+
+      const m1 = document.getElementById("member1").value.trim();
+      const m2 = m2Input.value.trim();
+      const m3 = m3Input.value.trim();
+      const topic = document.getElementById("topicInput").value.trim();
+      const groupType = groupTypeEl.value;
+
+      const membersList = [m1, m2, m3].filter(Boolean).join(", ");
+
+      // Instant client-side duplicate check
+      const isDuplicate = allTopics.some(
+        (item) => normalize(item.topic) === normalize(topic)
+      );
+
+      if (isDuplicate) {
+        showAlert("That topic is already taken! Please choose a different topic.", "error");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Registering...";
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            groupType,
+            members: membersList,
+            topic
+          })
+        });
+
+        const result = await res.json();
+
+        if (result.status === "success") {
+          showAlert("Topic registered! Everyone can now see it on the list.", "success");
+          form.reset();
+          updateMemberFields();
+          await fetchTopics();
+        } else {
+          showAlert(result.message || "Could not register topic.", "error");
+          await fetchTopics();
+        }
+      } catch (err) {
+        showAlert("Network error. Please try again.", "error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Claim Topic";
+      }
+    });
+
+    // Initial load
+    fetchTopics();
+  </script>
+</body>
+</html>
